@@ -1,0 +1,20 @@
+.flag,
+.fallback {
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.flag {
+  object-fit: cover;
+  background: var(--surface-active);
+}
+
+.fallback {
+  display: inline-grid;
+  place-items: center;
+  background: var(--surface-active);
+  color: var(--text-secondary);
+  font-weight: 600;
+  line-height: 1;
+}

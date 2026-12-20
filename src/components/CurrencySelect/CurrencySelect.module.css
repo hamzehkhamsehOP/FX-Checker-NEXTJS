@@ -1,0 +1,30 @@
+.trigger {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--control);
+  color: var(--text-primary);
+  font-size: var(--fs-body);
+  letter-spacing: 0.06em;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.trigger:hover {
+  background: var(--control-hover);
+  border-color: #3d3d40;
+}
+
+.code {
+  min-width: 3ch;
+}
+
+.caret {
+  color: var(--text-secondary);
+}

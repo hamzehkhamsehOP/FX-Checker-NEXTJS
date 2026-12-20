@@ -1,0 +1,44 @@
+.group {
+  display: flex;
+  width: 100%;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+}
+
+.option {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.option:hover {
+  color: var(--text-secondary);
+}
+
+.option[data-active] {
+  background: var(--surface-active);
+  color: var(--text-primary);
+}
+
+@media (width > 760px) {
+  .group {
+    width: auto;
+  }
+
+  .option {
+    flex: initial;
+    min-width: 45px;
+  }
+}

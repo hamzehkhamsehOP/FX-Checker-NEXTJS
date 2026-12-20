@@ -1,0 +1,217 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: var(--fs-tab);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-primary);
+}
+
+.readout {
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 200px auto;
+  column-gap: 10px;
+}
+
+.yAxis {
+  position: relative;
+  font-size: var(--fs-small);
+}
+
+.yLabel {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.plot {
+  position: relative;
+  touch-action: pan-y;
+  border-radius: 4px;
+}
+
+.plot[tabindex] {
+  cursor: crosshair;
+}
+
+.plot:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: opacity 0.2s;
+}
+
+.stale .svg {
+  opacity: 0.35;
+}
+
+.line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fillTop {
+  stop-color: var(--accent);
+  stop-opacity: 0.35;
+}
+
+.fillBottom {
+  stop-color: var(--accent);
+  stop-opacity: 0;
+}
+
+.crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--text-dim);
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgb(197 247 72 / 0.2);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.xAxis {
+  grid-column: 2;
+  position: relative;
+  height: 30px;
+}
+
+.xLabel {
+  position: absolute;
+  top: 14px;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.xLabel[data-align='start'] {
+  transform: none;
+}
+
+.xLabel[data-align='end'] {
+  transform: translateX(-100%);
+}
+
+/* Every other label is hidden on narrow screens so they don't overlap */
+.xLabel[data-minor] {
+  display: none;
+}
+
+@media (width > 480px) {
+  .xLabel[data-minor] {
+    display: revert;
+  }
+}
+
+/* Indeterminate loading bar along the top edge */
+.progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  overflow: hidden;
+}
+
+.progress::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: var(--accent);
+  animation: slide 1.1s ease-in-out infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+@media (width > 760px) {
+  .card {
+    padding: 20px 20px 16px;
+  }
+
+  .body {
+    grid-template-rows: 280px auto;
+    column-gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress::after {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
+}
